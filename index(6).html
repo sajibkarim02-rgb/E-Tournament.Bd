@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>NS E-TOURNAMENT | eFootball Arena</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--panel2:#0d1420;--cyan:#00f5d4;--blue:#00a8ff;--purple:#9b5cff;--text:#f4f7fb;--muted:#94a3b8;--line:#243244;--green:#42f59b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#14263a 0,transparent 30%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#080b12ed;border-bottom:1px solid #1c2b3d;backdrop-filter:blur(12px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:1px;font-size:20px}.brand span{color:var(--cyan)}.links{display:flex;gap:22px}.links a{color:#cbd5e1;text-decoration:none;font-size:14px}.links a:hover{color:var(--cyan)}.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 12px;border-radius:8px}
+.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}.tag{display:inline-flex;border:1px solid #00f5d455;color:var(--cyan);background:#00f5d410;padding:8px 12px;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1.5px}.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.02;margin:20px 0 16px;font-weight:950}.hero h1 span{color:var(--cyan);text-shadow:0 0 24px #00f5d455}.hero p{color:var(--muted);line-height:1.7;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-radius:9px;padding:13px 19px;font-weight:800;background:linear-gradient(100deg,var(--cyan),var(--blue));color:#031018;box-shadow:0 0 22px #00d9ca25}.btn.secondary{background:#111827;color:#e5edf7;border:1px solid #34445a;box-shadow:none}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.hero-card{border:1px solid #23516a;background:linear-gradient(145deg,#122a3b,#101522 60%);border-radius:20px;padding:26px;box-shadow:0 0 45px #00b8ff12;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#00f5d415;filter:blur(35px);right:-50px;top:-70px}.card-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;letter-spacing:1px}.live{color:var(--green)}.versus{display:flex;align-items:center;justify-content:space-around;padding:32px 0}.team{text-align:center;font-weight:900}.crest{width:78px;height:78px;margin:auto auto 10px;border-radius:22px;display:grid;place-items:center;font-size:29px;background:linear-gradient(145deg,#00f5d4,#087caa);color:#031018;box-shadow:0 0 24px #00f5d433}.team:last-child .crest{background:linear-gradient(145deg,#a66cff,#5222a5);color:white}.vs{font-size:24px;color:var(--cyan);font-weight:900}.score{text-align:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:17px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px auto 60px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}.stat strong{font-size:27px;color:var(--cyan);display:block}.stat small{color:var(--muted)}
+section{padding:30px 0 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:bold;letter-spacing:2px}.section-head h2{margin:8px 0 0;font-size:30px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.panel{background:linear-gradient(145deg,#121c2a,#0d1420);border:1px solid var(--line);border-radius:15px;padding:20px}.tournament .cover{height:105px;border-radius:10px;background:linear-gradient(120deg,#063b47,#15284a 55%,#402064);display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:17px}.tournament h3{margin:0 0 8px}.muted{color:var(--muted)}.meta{display:flex;justify-content:space-between;font-size:13px;margin:12px 0;color:#cbd5e1}.pill{font-size:10px;color:var(--green);border:1px solid #42f59b55;padding:5px 8px;border-radius:20px}.tournament .btn{width:100%;margin-top:9px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}.table{width:100%;border-collapse:collapse;min-width:560px;background:#0e1622}.table th,.table td{text-align:left;padding:15px;border-bottom:1px solid #1e2a3a;font-size:13px}.table th{color:var(--cyan);background:#111d2b}.table tr:last-child td{border:0}.status{color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.form-panel h3{margin-top:0}.field{margin:13px 0}.field label{display:block;color:#cbd5e1;font-size:12px;margin-bottom:7px}.field input,.field select{width:100%;background:#080e18;border:1px solid #2b3b50;border-radius:8px;padding:12px;color:white;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.form-panel .btn{width:100%}
+.notice{padding:13px;border-radius:9px;background:#00f5d40c;border:1px solid #00f5d433;color:#a8fff1;font-size:12px;line-height:1.6;margin-top:13px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal.show{display:flex}.modal-box{width:min(440px,100%);background:#111b29;border:1px solid #31506a;border-radius:16px;padding:24px}.modal-box h3{margin-top:0}.close{float:right;background:none;border:0;color:white;font-size:22px}.empty{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-card{max-width:550px}.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.links{display:none;position:absolute;top:71px;left:0;right:0;background:#080b12;padding:18px 4%;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}}
+@media(max-width:560px){.grid,.two{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero h1{font-size:43px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.nav{height:64px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand">NS <span>E-TOURNAMENT</span></div>
+  <nav class="links" id="links"><a href="#home">Home</a><a href="#tournaments">Tournaments</a><a href="#matches">Matches</a><a href="#leaderboard">Leaderboard</a><a href="#join">Join Now</a><a href="#admin">Admin</a></nav>
+  <button class="menu" id="menuBtn">☰ Menu</button>
+</div></header>
+<main>
+<div class="wrap">
+<section class="hero" id="home">
+ <div><span class="tag">⚡ BANGLADESH ESPORTS ARENA</span>
+  <h1>PLAY. WIN.<br><span>DOMINATE.</span></h1>
+  <p>Welcome to NS E-TOURNAMENT — your arena for competitive eFootball. Join tournaments, challenge players and climb the leaderboard.</p>
+  <div class="actions"><a class="btn" href="#tournaments" style="text-decoration:none">Explore Tournaments →</a><a class="btn secondary" href="#join" style="text-decoration:none">Join the Arena</a></div>
+ </div>
+ <div class="hero-card"><div class="card-top"><span>FEATURED MATCH</span><span class="live">● UPCOMING</span></div>
+  <div class="versus"><div class="team"><div class="crest">⚽</div>TEAM ALPHA</div><div class="vs">VS</div><div class="team"><div class="crest">🔥</div>TEAM OMEGA</div></div>
+  <div class="score">NEXT SHOWDOWN · eFOOTBALL CHAMPIONSHIP</div>
+ </div>
+</section>
+<div class="stats">
+ <div class="stat"><strong id="statT">03</strong><small>Tournaments</small></div>
+ <div class="stat"><strong id="statP">128</strong><small>Registered Players</small></div>
+ <div class="stat"><strong>৳ 5,000</strong><small>Total Prize Pool</small></div>
+ <div class="stat"><strong>24/7</strong><small>Gaming Arena</small></div>
+</div>
+<section id="tournaments">
+ <div class="section-head"><div><div class="eyebrow">COMPETE & CONQUER</div><h2>Active Tournaments</h2></div><p>Choose your challenge and enter the arena.</p></div>
+ <div class="grid" id="tournamentGrid">
+  <article class="panel tournament"><div class="cover">🏆</div><span class="pill">REGISTRATION OPEN</span><h3>NS Champions Cup</h3><p class="muted">eFootball · Knockout</p><div class="meta"><span>Entry Fee</span><b>৳ 20</b></div><div class="meta"><span>Champion Prize</span><b>৳ 100</b></div><div class="meta"><span>Runner-up</span><b>৳ 60</b></div><button class="btn join-card" data-name="NS Champions Cup">Join Tournament</button></article>
+  <article class="panel tournament"><div class="cover">⚡</div><span class="pill">COMING SOON</span><h3>Neon Masters League</h3><p class="muted">eFootball · League</p><div class="meta"><span>Entry Fee</span><b>৳ 30</b></div><div class="meta"><span>Prize Pool</span><b>৳ 500</b></div><div class="meta"><span>Slots</span><b>32 Players</b></div><button class="btn secondary join-card" data-name="Neon Masters League">View Details</button></article>
+  <article class="panel tournament"><div class="cover">👑</div><span class="pill">UPCOMING</span><h3>King of the Pitch</h3><p class="muted">eFootball · Best of 3</p><div class="meta"><span>Entry Fee</span><b>৳ 50</b></div><div class="meta"><span>Prize Pool</span><b>৳ 1,000</b></div><div class="meta"><span>Slots</span><b>64 Players</b></div><button class="btn secondary join-card" data-name="King of the Pitch">View Details</button></article>
+ </div>
+</section>
+<section id="matches">
+ <div class="section-head"><div><div class="eyebrow">DON'T MISS THE ACTION</div><h2>Match Schedule</h2></div><p>Sample fixtures — update with official match details.</p></div>
+ <div class="table-wrap"><table class="table"><thead><tr><th>Match</th><th>Players</th><th>Date</th><th>Format</th><th>Status</th></tr></thead><tbody>
+ <tr><td>#001</td><td>Player X vs Player Y</td><td>To be announced</td><td>Best of 3</td><td class="status">Upcoming</td></tr>
+ <tr><td>#002</td><td>Player A vs Player B</td><td>To be announced</td><td>Single Match</td><td class="status">Upcoming</td></tr>
+ <tr><td>#003</td><td>Player C vs Player D</td><td>To be announced</td><td>Best of 3</td><td class="status">Upcoming</td></tr>
+ </tbody></table></div>
+</section>
+<section id="leaderboard">
+ <div class="section-head"><div><div class="eyebrow">TOP PLAYERS</div><h2>Leaderboard</h2></div><p>Demo ranking data.</p></div>
+ <div class="table-wrap"><table class="table"><thead><tr><th>Rank</th><th>Player</th><th>Wins</th><th>Points</th></tr></thead><tbody id="leaderRows">
+ <tr><td>🥇 1</td><td>Pro Gamer</td><td>12</td><td>360</td></tr><tr><td>🥈 2</td><td>Shadow FC</td><td>10</td><td>300</td></tr><tr><td>🥉 3</td><td>King 10</td><td>8</td><td>240</td></tr>
+ </tbody></table></div>
+</section>
+<section id="join">
+ <div class="section-head"><div><div class="eyebrow">YOUR TIME IS NOW</div><h2>Join the Tournament</h2></div><p>Submit your player details to register.</p></div>
+ <div class="two">
+  <form class="panel form-panel" id="joinForm"><h3>⚽ Player Registration</h3>
+   <div class="field"><label>Player Name</label><input id="playerName" required maxlength="35" placeholder="Enter your gamer name"></div>
+   <div class="field"><label>Email or Contact</label><input id="contact" required maxlength="60" placeholder="Email / phone number"></div>
+   <div class="field"><label>eFootball Username / ID</label><input id="gameId" required maxlength="40" placeholder="Your in-game ID"></div>
+   <div class="field"><label>Select Tournament</label><select id="tournament"><option>NS Champions Cup</option><option>Neon Masters League</option><option>King of the Pitch</option></select></div>
+   <button class="btn" type="submit">Submit Registration →</button>
+   <div class="notice">Demo mode: this form saves registrations only in this browser. No payment is collected.</div>
+  </form>
+  <div class="panel form-panel"><h3>📋 Registered Players</h3><div id="playerList" class="empty">No player registrations yet. Be the first!</div><div class="notice">For a real public player list, connect this website to Firebase or another secure backend.</div></div>
+ </div>
+</section>
+</div>
+
+<section id="admin">
+ <div class="section-head"><div><div class="eyebrow">CONTROL CENTER</div><h2>Admin Panel</h2></div><p>Manage demo tournaments and player registrations.</p></div>
+ <div class="panel form-panel" id="adminLogin">
+  <h3>🔐 Admin Login</h3>
+  <p class="muted">Demo access code: <b style="color:var(--cyan)">1234</b></p>
+  <div class="field"><label>Admin access code</label><input id="adminCode" type="password" placeholder="Enter access code"></div>
+  <button class="btn" id="adminLoginBtn">Login to Admin Panel</button>
+  <div class="notice">Demo only: this code is visible in the website source. Do not use this login for a real public payment or tournament system.</div>
+ </div>
+ <div id="adminDashboard" style="display:none">
+  <div class="two">
+   <div class="panel form-panel">
+    <h3>➕ Create Tournament</h3>
+    <div class="field"><label>Tournament name</label><input id="newTournamentName" maxlength="45" placeholder="e.g. NS Pro League"></div>
+    <div class="field"><label>Entry fee (৳)</label><input id="newTournamentFee" type="number" min="0" value="20"></div>
+    <div class="field"><label>Prize pool (৳)</label><input id="newTournamentPrize" type="number" min="0" value="500"></div>
+    <div class="field"><label>Player slots</label><input id="newTournamentSlots" type="number" min="2" value="32"></div>
+    <div class="field"><label>Status</label><select id="newTournamentStatus"><option>REGISTRATION OPEN</option><option>COMING SOON</option><option>UPCOMING</option></select></div>
+    <button class="btn" id="createTournamentBtn">Create Tournament</button>
+   </div>
+   <div class="panel form-panel">
+    <h3>📊 Admin Overview</h3>
+    <div class="meta"><span>Total tournaments</span><b id="adminTournamentCount">3</b></div>
+    <div class="meta"><span>New registrations</span><b id="adminPlayerCount">0</b></div>
+    <div class="meta"><span>Storage</span><b>This browser only</b></div>
+    <button class="btn secondary" id="adminLogoutBtn">Logout</button>
+    <div class="notice">Changes are saved in this browser using localStorage. Other visitors will not see them until a secure backend such as Firebase is connected.</div>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:18px"><h3>🏆 Manage Tournaments</h3><div id="adminTournamentList" class="muted">No tournaments.</div></div>
+  <div class="panel" style="margin-top:18px"><h3>👥 Manage Player Registrations</h3><div id="adminPlayers" class="muted">No registrations yet.</div></div>
+ </div>
+</section>
+
+</main>
+<footer><div class="wrap foot"><div><b>NS <span style="color:var(--cyan)">E-TOURNAMENT</span></b><br><br>Play fair. Compete hard. Respect every player.</div><div>© <span id="year"></span> NS E-TOURNAMENT · Demo Website</div></div></footer>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><h3 id="modalTitle">Tournament</h3><p id="modalText" class="muted">Register below to join the competition.</p><button class="btn" id="modalJoin">Go to Registration</button></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = "ns_e_tournament_players_v1";
+const TOURNEY_KEY = "ns_e_tournament_custom_v1";
+const ADMIN_SESSION_KEY = "ns_e_tournament_admin_demo";
+let selectedTournament = "NS Champions Cup";
+function getPlayers(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){return []}}
+function savePlayers(players){localStorage.setItem(STORAGE_KEY,JSON.stringify(players))}
+function renderPlayers(){
+ const players=getPlayers(), box=$("playerList");
+ $("statP").textContent=String(128+players.length);
+ if(!players.length){box.className="empty";box.textContent="No player registrations yet. Be the first!";return}
+ box.className="";
+ box.innerHTML=players.map((p,i)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #243244"><div><b>${escapeHTML(p.name)}</b><div class="muted" style="font-size:11px;margin-top:4px">${escapeHTML(p.tournament)} · ${escapeHTML(p.gameId)}</div></div><span class="pill">#${i+1}</span></div>`).join("");
+ if($("adminDashboard") && $("adminDashboard").style.display!=="none") renderAdmin();
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll(".join-card").forEach(btn=>btn.addEventListener("click",()=>{
+ selectedTournament=btn.dataset.name;$("modalTitle").textContent=selectedTournament;
+ $("modalText").textContent=selectedTournament==="NS Champions Cup"?"Entry fee ৳20 · Champion ৳100 · Runner-up ৳60":"Tournament details and registration status will be confirmed by the organizer.";
+ $("modal").classList.add("show");
+}));
+$("closeModal").onclick=()=>$("modal").classList.remove("show");
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+$("modalJoin").onclick=()=>{$("tournament").value=selectedTournament;$("modal").classList.remove("show");$("join").scrollIntoView({behavior:"smooth"})};
+$("joinForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const player={name:$("playerName").value.trim(),contact:$("contact").value.trim(),gameId:$("gameId").value.trim(),tournament:$("tournament").value,createdAt:new Date().toISOString()};
+ if(!player.name||!player.contact||!player.gameId){alert("Please complete all fields.");return}
+ const players=getPlayers();
+ if(players.some(p=>p.gameId.toLowerCase()===player.gameId.toLowerCase())){alert("This game ID is already registered on this browser.");return}
+ players.push(player);savePlayers(players);renderPlayers();e.target.reset();
+ alert("Registration saved on this device! Contact the tournament admin to confirm your entry.");
+});
+$("menuBtn").onclick=()=>$("links").classList.toggle("open");
+document.querySelectorAll(".links a").forEach(a=>a.addEventListener("click",()=>$("links").classList.remove("open")));
+
+function getCustomTournaments(){try{return JSON.parse(localStorage.getItem(TOURNEY_KEY)||"[]")}catch(e){return []}}
+function saveCustomTournaments(items){localStorage.setItem(TOURNEY_KEY,JSON.stringify(items))}
+function allTournamentNames(){return ["NS Champions Cup","Neon Masters League","King of the Pitch",...getCustomTournaments().map(t=>t.name)]}
+function renderCustomTournaments(){
+ const items=getCustomTournaments(), grid=$("tournamentGrid");
+ grid.querySelectorAll(".custom-tournament").forEach(el=>el.remove());
+ items.forEach((t,i)=>{
+  const card=document.createElement("article");card.className="panel tournament custom-tournament";
+  card.innerHTML=`<div class="cover">🎮</div><span class="pill">${escapeHTML(t.status)}</span><h3>${escapeHTML(t.name)}</h3><p class="muted">eFootball · Tournament</p><div class="meta"><span>Entry Fee</span><b>৳ ${Number(t.fee)}</b></div><div class="meta"><span>Prize Pool</span><b>৳ ${Number(t.prize)}</b></div><div class="meta"><span>Player Slots</span><b>${Number(t.slots)}</b></div><button class="btn join-card" data-name="${escapeHTML(t.name)}">Join Tournament</button>`;
+  grid.appendChild(card);
+ });
+ grid.querySelectorAll(".join-card").forEach(btn=>btn.onclick=()=>{selectedTournament=btn.dataset.name;$("modalTitle").textContent=selectedTournament;$("modalText").textContent="Tournament details will be confirmed by the organizer.";$("modal").classList.add("show")});
+ $("statT").textContent=String(3+items.length).padStart(2,"0");
+ const select=$("tournament"), current=select.value;
+ select.innerHTML=allTournamentNames().map(n=>`<option>${escapeHTML(n)}</option>`).join("");
+ if(allTournamentNames().includes(current))select.value=current;
+}
+function renderAdmin(){
+ const items=getCustomTournaments(), players=getPlayers();
+ $("adminTournamentCount").textContent=3+items.length;
+ $("adminPlayerCount").textContent=players.length;
+ $("adminTournamentList").innerHTML=items.length?items.map((t,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #243244"><div><b>${escapeHTML(t.name)}</b><div class="muted" style="font-size:12px">৳${Number(t.fee)} entry · ৳${Number(t.prize)} prize · ${Number(t.slots)} slots · ${escapeHTML(t.status)}</div></div><button class="btn secondary delete-tournament" data-index="${i}" style="padding:8px 11px">Delete</button></div>`).join(""):"No custom tournaments created.";
+ $("adminPlayers").innerHTML=players.length?players.map((p,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #243244"><div><b>${escapeHTML(p.name)}</b><div class="muted" style="font-size:12px">${escapeHTML(p.contact)} · ${escapeHTML(p.gameId)} · ${escapeHTML(p.tournament)}</div></div><button class="btn secondary delete-player" data-index="${i}" style="padding:8px 11px">Remove</button></div>`).join(""):"No player registrations yet.";
+ document.querySelectorAll(".delete-tournament").forEach(b=>b.onclick=()=>{if(confirm("Delete this tournament?")){let a=getCustomTournaments();a.splice(Number(b.dataset.index),1);saveCustomTournaments(a);renderCustomTournaments();renderAdmin()}});
+ document.querySelectorAll(".delete-player").forEach(b=>b.onclick=()=>{if(confirm("Remove this player registration?")){let a=getPlayers();a.splice(Number(b.dataset.index),1);savePlayers(a);renderPlayers();renderAdmin()}});
+}
+$("adminLoginBtn").addEventListener("click",()=>{
+ if($("adminCode").value==="1234"){sessionStorage.setItem(ADMIN_SESSION_KEY,"yes");$("adminLogin").style.display="none";$("adminDashboard").style.display="block";renderAdmin()}
+ else alert("Wrong access code.");
+});
+$("adminLogoutBtn").onclick=()=>{sessionStorage.removeItem(ADMIN_SESSION_KEY);$("adminDashboard").style.display="none";$("adminLogin").style.display="block";$("adminCode").value=""};
+$("createTournamentBtn").onclick=()=>{
+ const name=$("newTournamentName").value.trim(),fee=Number($("newTournamentFee").value),prize=Number($("newTournamentPrize").value),slots=Number($("newTournamentSlots").value);
+ if(!name||fee<0||prize<0||slots<2||!Number.isFinite(fee+prize+slots)){alert("Enter valid tournament details.");return}
+ const items=getCustomTournaments();
+ if(allTournamentNames().some(n=>n.toLowerCase()===name.toLowerCase())){alert("A tournament with this name already exists.");return}
+ items.push({name,fee,prize,slots,status:$("newTournamentStatus").value});
+ saveCustomTournaments(items);$("newTournamentName").value="";renderCustomTournaments();renderAdmin();alert("Tournament created on this browser.");
+};
+if(sessionStorage.getItem(ADMIN_SESSION_KEY)==="yes"){$("adminLogin").style.display="none";$("adminDashboard").style.display="block"}
+
+$("year").textContent=new Date().getFullYear();renderPlayers();renderCustomTournaments();if(sessionStorage.getItem(ADMIN_SESSION_KEY)==="yes")renderAdmin();
+</script>
+</body>
+</html>
